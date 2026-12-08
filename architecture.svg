@@ -1,0 +1,269 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 580" width="100%" height="100%" role="img" aria-labelledby="arch-title arch-desc">
+  <title id="arch-title">YESH.BUILDS System Architecture Diagram</title>
+  <desc id="arch-desc">Animated flow diagram showing Frontend React and Canvas Engines, Client State and Audio Pipeline, Vercel Edge Delivery, and Outbound Project and Contact Relays.</desc>
+
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#030712" />
+      <stop offset="55%" stop-color="#070d1e" />
+      <stop offset="100%" stop-color="#05050f" />
+    </linearGradient>
+
+    <linearGradient id="card-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#0a0f1d" stop-opacity="0.98" />
+    </linearGradient>
+
+    <linearGradient id="pipe-cyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22c55e" />
+      <stop offset="50%" stop-color="#00f0ff" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+
+    <pattern id="hud-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#00f0ff" stroke-opacity="0.06" stroke-width="1" />
+    </pattern>
+
+    <filter id="glow-soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <style>
+    .title-font { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; font-weight: 800; letter-spacing: 1.5px; }
+    .mono-font { font-family: ui-monospace, 'Cascadia Mono', 'JetBrains Mono', monospace; }
+    .body-font { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+
+    .flow-line {
+      stroke-dasharray: 8 6;
+      animation: dashFlow 1.6s linear infinite;
+    }
+    .flow-line-slow {
+      stroke-dasharray: 6 8;
+      animation: dashFlow 2.4s linear infinite;
+    }
+    .flow-line-rev {
+      stroke-dasharray: 7 7;
+      animation: dashFlowRev 2.0s linear infinite;
+    }
+
+    .pulse-dot {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: dotPulse 2.2s ease-in-out infinite;
+    }
+    .pulse-dot-delay {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: dotPulse 2.2s ease-in-out 0.9s infinite;
+    }
+    .travel-orb-1 {
+      animation: orbSlideX1 2.8s ease-in-out infinite;
+    }
+    .travel-orb-2 {
+      animation: orbSlideX2 3.2s ease-in-out infinite;
+    }
+    .travel-orb-3 {
+      animation: orbSlideX3 2.6s ease-in-out infinite;
+    }
+
+    @keyframes dashFlow {
+      from { stroke-dashoffset: 28; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes dashFlowRev {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: 28; }
+    }
+    @keyframes dotPulse {
+      0%, 100% { opacity: 0.55; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.25); }
+    }
+    @keyframes orbSlideX1 {
+      0%, 100% { transform: translateX(0px); opacity: 0.35; }
+      50% { transform: translateX(48px); opacity: 1; }
+    }
+    @keyframes orbSlideX2 {
+      0%, 100% { transform: translateX(0px); opacity: 0.35; }
+      50% { transform: translateX(48px); opacity: 1; }
+    }
+    @keyframes orbSlideX3 {
+      0%, 100% { transform: translateX(0px); opacity: 0.35; }
+      50% { transform: translateX(48px); opacity: 1; }
+    }
+  </style>
+
+  <!-- Canvas Backdrop -->
+  <rect width="1120" height="580" rx="18" fill="url(#bg-grad)" stroke="#1e293b" stroke-width="1.5" />
+  <rect width="1120" height="580" rx="18" fill="url(#hud-grid)" />
+
+  <!-- Top Telemetry Header -->
+  <rect x="24" y="20" width="1072" height="54" rx="12" fill="#0a0f1d" stroke="#1e293b" stroke-width="1.2" />
+  <circle cx="46" cy="47" r="5" fill="#22c55e" class="pulse-dot" filter="url(#glow-soft)" />
+  <text x="62" y="44" fill="#f8fafc" font-size="14" class="title-font">YESH.BUILDS // STATIC-FIRST INTERACTIVE ARCHITECTURE</text>
+  <text x="62" y="61" fill="#94a3b8" font-size="10.5" class="mono-font">React 18 + TypeScript 5.6 + HTML5 Canvas + Web Audio API + Vercel Edge CDN</text>
+
+  <rect x="868" y="32" width="212" height="30" rx="15" fill="#052e16" stroke="#22c55e" stroke-opacity="0.55" />
+  <circle cx="885" cy="47" r="3.5" fill="#22c55e" class="pulse-dot-delay" />
+  <text x="896" y="51" fill="#86efac" font-size="10.5" font-weight="700" class="mono-font">60 FPS • ZERO BACKEND SECRETS</text>
+
+  <!-- ==================== TIER 1: FRONTEND UI & MOTION ==================== -->
+  <g transform="translate(24, 94)">
+    <rect width="232" height="378" rx="14" fill="url(#card-grad)" stroke="#00f0ff" stroke-opacity="0.45" stroke-width="1.4" />
+    <rect x="0" y="0" width="232" height="36" rx="14" fill="#083344" fill-opacity="0.65" />
+    <circle cx="18" cy="18" r="4" fill="#00f0ff" class="pulse-dot" />
+    <text x="30" y="22" fill="#67e8f9" font-size="11" font-weight="700" class="mono-font">01 // UI &amp; MOTION ENGINES</text>
+
+    <rect x="14" y="48" width="204" height="68" rx="9" fill="#030712" stroke="#1e293b" />
+    <text x="24" y="67" fill="#f8fafc" font-size="11.5" font-weight="700" class="body-font">IntroSequence (8.2s)</text>
+    <text x="24" y="83" fill="#94a3b8" font-size="10" class="mono-font">75-Particle Tire Smoke Canvas</text>
+    <text x="24" y="99" fill="#22c55e" font-size="10" class="mono-font">Supra LCP + Chrome Sweep</text>
+
+    <rect x="14" y="126" width="204" height="68" rx="9" fill="#030712" stroke="#1e293b" />
+    <text x="24" y="145" fill="#f8fafc" font-size="11.5" font-weight="700" class="body-font">Dual Frame Turntables</text>
+    <text x="24" y="161" fill="#94a3b8" font-size="10" class="mono-font">30-Frame Hero (854x480 WebP)</text>
+    <text x="24" y="177" fill="#00f0ff" font-size="10" class="mono-font">63-Frame Chamfer 3-4 Cutout</text>
+
+    <rect x="14" y="204" width="204" height="68" rx="9" fill="#030712" stroke="#1e293b" />
+    <text x="24" y="223" fill="#f8fafc" font-size="11.5" font-weight="700" class="body-font">Jawa Career Highway</text>
+    <text x="24" y="239" fill="#94a3b8" font-size="10" class="mono-font">SVG Cubic Bezier Path Sync</text>
+    <text x="24" y="255" fill="#f59e0b" font-size="10" class="mono-font">Tangent Lean + 5 Checkpoints</text>
+
+    <rect x="14" y="282" width="204" height="82" rx="9" fill="#030712" stroke="#1e293b" />
+    <text x="24" y="301" fill="#f8fafc" font-size="11.5" font-weight="700" class="body-font">Atmosphere &amp; HUD Sections</text>
+    <text x="24" y="317" fill="#94a3b8" font-size="10" class="mono-font">3-Tier Parallax Bokeh Canvas</text>
+    <text x="24" y="333" fill="#94a3b8" font-size="10" class="mono-font">Lenis Scroll + Framer Motion</text>
+    <text x="24" y="349" fill="#ff2a85" font-size="10" class="mono-font">Skills • Projects • Vault</text>
+  </g>
+
+  <!-- ==================== PIPELINE 1 -> 2 ==================== -->
+  <g>
+    <line x1="256" y1="185" x2="312" y2="185" stroke="#00f0ff" stroke-width="2" class="flow-line" />
+    <line x1="256" y1="285" x2="312" y2="285" stroke="#22c55e" stroke-width="2" class="flow-line-slow" />
+    <line x1="312" y1="385" x2="256" y2="385" stroke="#f59e0b" stroke-width="2" class="flow-line-rev" />
+    <circle cx="260" cy="185" r="3.5" fill="#00f0ff" class="travel-orb-1" filter="url(#glow-soft)" />
+    <circle cx="260" cy="285" r="3.5" fill="#22c55e" class="travel-orb-2" filter="url(#glow-soft)" />
+  </g>
+
+  <!-- ==================== TIER 2: AUDIO, DATA & STATE ==================== -->
+  <g transform="translate(312, 94)">
+    <rect width="232" height="378" rx="14" fill="url(#card-grad)" stroke="#22c55e" stroke-opacity="0.45" stroke-width="1.4" />
+    <rect x="0" y="0" width="232" height="36" rx="14" fill="#052e16" fill-opacity="0.7" />
+    <circle cx="18" cy="18" r="4" fill="#22c55e" class="pulse-dot-delay" />
+    <text x="30" y="22" fill="#86efac" font-size="11" font-weight="700" class="mono-font">02 // AUDIO, DATA &amp; CACHE</text>
+
+    <rect x="14" y="48" width="204" height="98" rx="9" fill="#030712" stroke="#1e293b" />
+    <text x="24" y="67" fill="#f8fafc" font-size="11.5" font-weight="700" class="body-font">Web Audio Synthesizer</text>
+    <text x="24" y="83" fill="#94a3b8" font-size="10" class="mono-font">Oscillators + Pink Noise Gen</text>
+    <text x="24" y="99" fill="#94a3b8" font-size="10" class="mono-font">Gain -> 15.5kHz LP -> Limiter</text>
+    <text x="24" y="115" fill="#22c55e" font-size="10" class="mono-font">80ms Debounce + Mute Persist</text>
+    <text x="24" y="131" fill="#64748b" font-size="9.5" class="mono-font">Zero External Audio Files</text>
+
+    <rect x="14" y="156" width="204" height="102" rx="9" fill="#030712" stroke="#1e293b" />
+    <text x="24" y="175" fill="#f8fafc" font-size="11.5" font-weight="700" class="body-font">Typed Data Registries</text>
+    <text x="24" y="191" fill="#94a3b8" font-size="10" class="mono-font">src/data/projects.ts (6 Builds)</text>
+    <text x="24" y="207" fill="#94a3b8" font-size="10" class="mono-font">skills.ts • experience.ts</text>
+    <text x="24" y="223" fill="#94a3b8" font-size="10" class="mono-font">achievements.ts (12 Certs)</text>
+    <text x="24" y="239" fill="#00f0ff" font-size="10" class="mono-font">Compile-Time TS Validation</text>
+
+    <rect x="14" y="268" width="204" height="96" rx="9" fill="#030712" stroke="#1e293b" />
+    <text x="24" y="287" fill="#f8fafc" font-size="11.5" font-weight="700" class="body-font">Browser Memory &amp; Storage</text>
+    <text x="24" y="303" fill="#94a3b8" font-size="10" class="mono-font">Map&lt;index, HTMLImageElement&gt;</text>
+    <text x="24" y="319" fill="#94a3b8" font-size="10" class="mono-font">Map&lt;index, OffscreenCanvas&gt;</text>
+    <text x="24" y="335" fill="#f59e0b" font-size="10" class="mono-font">sessionStorage Intro Gate</text>
+    <text x="24" y="351" fill="#f59e0b" font-size="10" class="mono-font">localStorage Volume State</text>
+  </g>
+
+  <!-- ==================== PIPELINE 2 -> 3 ==================== -->
+  <g>
+    <line x1="544" y1="185" x2="600" y2="185" stroke="#f59e0b" stroke-width="2" class="flow-line" />
+    <line x1="544" y1="285" x2="600" y2="285" stroke="#00f0ff" stroke-width="2" class="flow-line-slow" />
+    <circle cx="548" cy="185" r="3.5" fill="#f59e0b" class="travel-orb-2" filter="url(#glow-soft)" />
+    <circle cx="548" cy="285" r="3.5" fill="#00f0ff" class="travel-orb-3" filter="url(#glow-soft)" />
+  </g>
+
+  <!-- ==================== TIER 3: BUNDLING & VERCEL EDGE ==================== -->
+  <g transform="translate(600, 94)">
+    <rect width="224" height="378" rx="14" fill="url(#card-grad)" stroke="#f59e0b" stroke-opacity="0.45" stroke-width="1.4" />
+    <rect x="0" y="0" width="224" height="36" rx="14" fill="#451a03" fill-opacity="0.7" />
+    <circle cx="18" cy="18" r="4" fill="#f59e0b" class="pulse-dot" />
+    <text x="30" y="22" fill="#fcd34d" font-size="11" font-weight="700" class="mono-font">03 // VERCEL EDGE &amp; BUILD</text>
+
+    <rect x="14" y="48" width="196" height="98" rx="9" fill="#030712" stroke="#1e293b" />
+    <text x="24" y="67" fill="#f8fafc" font-size="11.5" font-weight="700" class="body-font">Vite 5 Manual Chunking</text>
+    <text x="24" y="83" fill="#94a3b8" font-size="10" class="mono-font">vendor-react (React 18)</text>
+    <text x="24" y="99" fill="#94a3b8" font-size="10" class="mono-font">vendor-motion (Framer)</text>
+    <text x="24" y="115" fill="#94a3b8" font-size="10" class="mono-font">vendor-icons + vendor-utils</text>
+    <text x="24" y="131" fill="#22c55e" font-size="10" class="mono-font">ES2020 + CSS Code Split</text>
+
+    <rect x="14" y="156" width="196" height="102" rx="9" fill="#030712" stroke="#1e293b" />
+    <text x="24" y="175" fill="#f8fafc" font-size="11.5" font-weight="700" class="body-font">CDN Cache Control</text>
+    <text x="24" y="191" fill="#00f0ff" font-size="10" class="mono-font">/assets/* -> 1yr immutable</text>
+    <text x="24" y="207" fill="#00f0ff" font-size="10" class="mono-font">/media|projects/* -> 30d SWR</text>
+    <text x="24" y="223" fill="#94a3b8" font-size="10" class="mono-font">Isolated Supra LCP Preload</text>
+    <text x="24" y="239" fill="#94a3b8" font-size="10" class="mono-font">Async Print-Swap Webfonts</text>
+
+    <rect x="14" y="268" width="196" height="96" rx="9" fill="#030712" stroke="#1e293b" />
+    <text x="24" y="287" fill="#f8fafc" font-size="11.5" font-weight="700" class="body-font">Edge Headers &amp; SPA Route</text>
+    <text x="24" y="303" fill="#f59e0b" font-size="10" class="mono-font">X-Frame-Options: SAMEORIGIN</text>
+    <text x="24" y="319" fill="#f59e0b" font-size="10" class="mono-font">X-Content-Type: nosniff</text>
+    <text x="24" y="335" fill="#94a3b8" font-size="10" class="mono-font">Strict Referrer-Policy</text>
+    <text x="24" y="351" fill="#22c55e" font-size="10" class="mono-font">Rewrite /* -> /index.html</text>
+  </g>
+
+  <!-- ==================== PIPELINE 3 -> 4 ==================== -->
+  <g>
+    <line x1="824" y1="185" x2="880" y2="185" stroke="#ff2a85" stroke-width="2" class="flow-line" />
+    <line x1="824" y1="285" x2="880" y2="285" stroke="#22c55e" stroke-width="2" class="flow-line-slow" />
+    <line x1="824" y1="385" x2="880" y2="385" stroke="#00f0ff" stroke-width="2" class="flow-line" />
+    <circle cx="828" cy="185" r="3.5" fill="#ff2a85" class="travel-orb-1" filter="url(#glow-soft)" />
+    <circle cx="828" cy="285" r="3.5" fill="#22c55e" class="travel-orb-2" filter="url(#glow-soft)" />
+  </g>
+
+  <!-- ==================== TIER 4: OUTBOUND RELAYS & ECOSYSTEM ==================== -->
+  <g transform="translate(880, 94)">
+    <rect width="216" height="378" rx="14" fill="url(#card-grad)" stroke="#ff2a85" stroke-opacity="0.5" stroke-width="1.4" />
+    <rect x="0" y="0" width="216" height="36" rx="14" fill="#500724" fill-opacity="0.7" />
+    <circle cx="18" cy="18" r="4" fill="#ff2a85" class="pulse-dot-delay" />
+    <text x="30" y="22" fill="#f9a8d4" font-size="11" font-weight="700" class="mono-font">04 // RELAYS &amp; VAULT</text>
+
+    <rect x="14" y="48" width="188" height="106" rx="9" fill="#030712" stroke="#1e293b" />
+    <text x="24" y="67" fill="#f8fafc" font-size="11.5" font-weight="700" class="body-font">6 Live Project Handoffs</text>
+    <text x="24" y="83" fill="#22c55e" font-size="10" class="mono-font">Live Vercel/Domain Demos</text>
+    <text x="24" y="99" fill="#00f0ff" font-size="10" class="mono-font">GitHub Case-Study Repos</text>
+    <text x="24" y="115" fill="#94a3b8" font-size="9.5" class="mono-font">CampusFix • AngadiFlow</text>
+    <text x="24" y="131" fill="#94a3b8" font-size="9.5" class="mono-font">Travroidd • Oasis Pizza</text>
+    <text x="24" y="145" fill="#94a3b8" font-size="9.5" class="mono-font">Parambariyam • YESH.BUILDS</text>
+
+    <rect x="14" y="164" width="188" height="96" rx="9" fill="#030712" stroke="#1e293b" />
+    <text x="24" y="183" fill="#f8fafc" font-size="11.5" font-weight="700" class="body-font">WhatsApp Direct Relay</text>
+    <text x="24" y="199" fill="#94a3b8" font-size="10" class="mono-font">Client Regex Validation</text>
+    <text x="24" y="215" fill="#94a3b8" font-size="10" class="mono-font">Phone Sanitizer + URI Encode</text>
+    <text x="24" y="231" fill="#22c55e" font-size="10" class="mono-font">wa.me Deep Link + Fallback</text>
+    <text x="24" y="247" fill="#64748b" font-size="9.5" class="mono-font">Zero Server Mail Credentials</text>
+
+    <rect x="14" y="270" width="188" height="94" rx="9" fill="#030712" stroke="#1e293b" />
+    <text x="24" y="289" fill="#f8fafc" font-size="11.5" font-weight="700" class="body-font">Static PDF &amp; Social Vault</text>
+    <text x="24" y="305" fill="#94a3b8" font-size="10" class="mono-font">12 Verified Certificates</text>
+    <text x="24" y="321" fill="#94a3b8" font-size="10" class="mono-font">Direct Resume PDF Delivery</text>
+    <text x="24" y="337" fill="#ff2a85" font-size="10" class="mono-font">noopener noreferrer Links</text>
+    <text x="24" y="353" fill="#64748b" font-size="9.5" class="mono-font">GitHub • LinkedIn • Email</text>
+  </g>
+
+  <!-- ==================== BOTTOM GUARDRAIL BAR ==================== -->
+  <g transform="translate(24, 490)">
+    <rect width="1072" height="68" rx="12" fill="#0a0f1d" stroke="#1e293b" stroke-width="1.2" />
+    <line x1="20" y1="22" x2="1052" y2="22" stroke="url(#pipe-cyan)" stroke-opacity="0.35" stroke-width="1.5" class="flow-line-slow" />
+    <text x="24" y="17" fill="#00f0ff" font-size="10" font-weight="700" class="mono-font">RUNTIME GUARDRAILS &amp; ACCESSIBILITY PIPELINE</text>
+
+    <text x="24" y="45" fill="#e2e8f0" font-size="10.5" class="mono-font">[1] visibilitychange -&gt; Pause Canvas RAF &amp; Suspend AudioContext (0% Background GPU)</text>
+    <text x="24" y="60" fill="#94a3b8" font-size="10" class="mono-font">[2] prefers-reduced-motion -&gt; Bypass Intro, Disable Scrubbers &amp; Volumetric Motion</text>
+
+    <text x="615" y="45" fill="#e2e8f0" font-size="10.5" class="mono-font">[3] requestIdleCallback -&gt; Batch-4 Frame Preloading</text>
+    <text x="615" y="60" fill="#94a3b8" font-size="10" class="mono-font">[4] (pointer: fine) -&gt; Conditional Tactical Cursor</text>
+  </g>
+</svg>

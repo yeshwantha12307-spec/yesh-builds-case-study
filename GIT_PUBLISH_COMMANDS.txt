@@ -1,0 +1,84 @@
+================================================================================
+YESH.BUILDS CASE STUDY — SCREENSHOT CAPTURE CHECKLIST & GITHUB PUBLISH COMMANDS
+================================================================================
+
+1. DESKTOP SCREENSHOT CHECKLIST (Capture at 1440x900 or 1280x800, PNG format)
+Save all captured files inside: ./screenshots/
+
+  [ ] 01-intro-sequence.png
+      -> Clear sessionStorage ('yesh_intro_seen') & reload https://yesh-builds.vercel.app/
+      -> Capture during Phase 2/3 (YESH.BUILDS chrome reveal + Toyota Supra smoke particles)
+
+  [ ] 02-hero-turntable.png
+      -> Hero section showing sticky layout, DEV CYCLE HUD, bio card, and 30-frame 3D turntable
+
+  [ ] 03-about-academy.png
+      -> About Me operative dossier & Education / Anna University academic record cards
+
+  [ ] 04-skills-inventory.png
+      -> Skills & Technologies category tabs + selected skill item inspection panel
+
+  [ ] 05-featured-projects.png
+      -> Featured Projects 3x2 grid (CampusFix AI, AngadiFlow, Travroidd, Parambariyam,
+         YESH.BUILDS, Oasis Pizza) with both VIEW LIVE PROJECT & GITHUB REPO CTAs visible
+
+  [ ] 06-career-highway.png
+      -> Interactive Jawa motorcycle highway progression map across the 5 career checkpoints
+
+  [ ] 07-achievements-vault.png
+      -> Verified Credentials gallery (or open lightbox modal showing certificate + PDF button)
+
+  [ ] 08-contact-footer.png
+      -> Start a Conversation (WhatsApp Relay + Directory) & Mission Complete footer with
+         bottom-left 63-frame cutout scrubber visible
+
+  Optional Bonus Captures (for case-study completeness):
+  [ ] 09-hud-start-menu.png
+      -> Fullscreen [ESC] interactive HUD start menu & operative card
+
+  [ ] 10-oasis-pizza-dossier.png
+      -> Oasis Pizza (PROJECT 06) selected in Featured Projects with emblem preview
+
+  Optional Animated Walkthrough GIF:
+  [ ] ./assets/demo.gif
+      -> 1280x720 compressed screen recording walking through Intro -> Hero -> Projects -> Highway
+
+
+================================================================================
+2. PUBLISH STANDALONE CASE-STUDY REPOSITORY TO GITHUB
+Target Repo: https://github.com/yeshwantha12307-spec/yesh-builds-case-study
+================================================================================
+
+Step 1: Open PowerShell / Terminal directly inside the case-study folder:
+  cd "y:\Yesh Builds\yesh.builds\yesh-builds-case-study"
+
+Step 2: Initialize an isolated Git repository (keeps private source history separate):
+  git init -b main
+
+Step 3: Verify only public case-study files are present (NO .env, keys, or src/ code):
+  git status
+
+Step 4: Stage and commit all case-study files (including captured screenshots & demo.gif):
+  git add .
+  git commit -m "docs: add YESH.BUILDS interactive architecture case study, prompts, and visual tour"
+
+Step 5: Link the public GitHub repository and push:
+  git remote add origin https://github.com/yeshwantha12307-spec/yesh-builds-case-study.git
+  git push -u origin main
+
+(If the remote repo already has an initial README commit on GitHub, either merge cleanly
+ or replace the placeholder branch if intended:)
+  # Option A (reconcile remote README history):
+  # git pull origin main --allow-unrelated-histories
+  # git push -u origin main
+  #
+  # Option B (force-replace initial placeholder commit on brand-new repo):
+  # git push -u origin main --force
+
+Step 6: Verify live rendering on GitHub:
+  Open https://github.com/yeshwantha12307-spec/yesh-builds-case-study and confirm:
+  - Top animated capsule-render banner & typing subtitle load cleanly
+  - ./assets/architecture.svg animates smoothly in dark & light themes
+  - ./screenshots/01..08 PNGs and ./assets/demo.gif display in the 2-column gallery
+  - Links to HOW-WE-MADE.md, PROMPTS.md, and PSEUDOCODE.md resolve without 404s
+================================================================================
